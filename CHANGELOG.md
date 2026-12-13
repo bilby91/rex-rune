@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+
+- **SSH hosts that run only Rex's own commands:** An `ssh://` host is first asked where its Rex server listens the way the official Rex client asks it, `rex server status --json --autostart=false` run without a shell, and the shell lookup runs only when that fails. A host whose login shell is not POSIX, or a Rex gateway that runs no shell, is now found instead of failing with "did not report a Rex socket". The forward's `cat` must echo a byte before the forward is used, and a host that refuses `cat` is forwarded again with `ssh -N`, as the official client does; before, a gateway's refusal ended the forward right after it opened and the host never connected. Hosts that run `cat` keep the guard that ends the forward when the client dies.
+
 ### Changed
 
 - **Rune `b3adba15`** advances the toolkit by 81 commits from `541435f0`. Rune can skip unchanged desktop frames, redraw smaller regions around effects and release stale GPU caches during use ([#6472](https://github.com/anomalyco/rune/pull/6472), [#6502](https://github.com/anomalyco/rune/pull/6502), [#6514](https://github.com/anomalyco/rune/pull/6514), [#6594](https://github.com/anomalyco/rune/pull/6594)). On macOS it flushes the first frame sooner and hides windows before the app's final quit callback ([#6579](https://github.com/anomalyco/rune/pull/6579), [#6596](https://github.com/anomalyco/rune/pull/6596)). Rex keeps its five Rune patches and the [#271](https://github.com/shuv1337/rex-rune/issues/271) fix for scrolled-in AT-SPI rows.

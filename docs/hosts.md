@@ -56,7 +56,12 @@ An `ssh://` host is reached by forwarding the Rex server's Unix socket on that
 machine to a local one with `ssh -L` (OpenSSH's Unix-socket forwarding, so only
 `sshd` is needed there). Unless the endpoint names the socket
 (`ssh://user@host/run/rex/server.sock`), the client first asks the machine where
-it is: the path `rex server status --autostart=false` prints, then the login
+it is, as the official Rex client does: it runs `rex server status --json
+--autostart=false` there, with no shell, and takes the primary Unix listener the
+answer names. A host whose login shell is not POSIX, or one that runs only Rex's
+own commands (a Rex gateway), is found this way. If that command fails (no `rex`
+on the host, or no server running), a shell lookup tries the path `rex server
+status --autostart=false` prints, then the login
 user's own server (`$XDG_RUNTIME_DIR/rex/server.sock` on Linux,
 `~/Library/Application Support/rex/server.sock` on macOS), then a shared server's
 `/run/rex/server.sock` or `/var/run/rex/server.sock`. If none is a socket, a
@@ -78,6 +83,14 @@ reconnects through a new one like any other disconnect, and the reason `ssh` gav
 (for example "tailnet policy does not permit you to SSH as user …") is shown next
 to Retry. Edit host… shows the `ssh://` endpoint, where the user name and socket
 can be changed.
+
+The forward is held open by `cat` on the host: when this client ends without
+closing it, its end of `cat`'s input closes and the forward ends with it. The
+client writes one byte to `cat` and waits for the echo before using the forward,
+because a host that refuses the command sets the forward up for a moment first.
+A host that refuses `cat` ("exec request failed") is forwarded again with
+`ssh -N`, as the official client does; such a forward ends only when this client
+closes it.
 
 Ordinary attachment uses socket forwarding and never asks Rex to auto-start a
 server. No local Rex executable or Tailscale is required for SSH attachment; your

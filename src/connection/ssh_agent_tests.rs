@@ -130,7 +130,7 @@ done
 if [ -n "$forward" ]; then
   local_sock="${{forward%%:*}}"
   ln -sf '{}' "$local_sock"
-  exec cat >/dev/null
+  exec cat
 fi
 printf 'sock /run/rex/server.sock\n'
 "#,
