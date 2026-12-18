@@ -5,6 +5,7 @@
 ### Fixed
 
 - **Opening a session no longer says "Reconnecting".** A pane loading its first stream (switching to a session for the first time, most visible over a remote or gateway host) stays blank until its first frame instead of showing "Reconnecting · input paused". A pane whose first open fails, and a stream that drops later, still show the strip and its Retry.
+- **Switching to a session opens its panes in about three round trips, drawn once at the right size.** The switch claims the panes, sizes a lone pane to the grid it gets, declares the theme and fetches the data tickets in one round trip right after attaching, and dials the data connection while that runs. A pane is sized as soon as this client owns it rather than once it streams, and a pane still opening holds its first frame while a claim is unanswered, so it no longer flashes at the previous client's size. On a remote host about 140 ms away, a first switch went from about 1.1 s to about 430 ms.
 
 ## 0.23.0 - 2026-12-17
 
