@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+
+- **Opening a session no longer says "Reconnecting".** A pane loading its first stream (switching to a session for the first time, most visible over a remote or gateway host) stays blank until its first frame instead of showing "Reconnecting · input paused". A pane whose first open fails, and a stream that drops later, still show the strip and its Retry.
+
 ## 0.23.0 - 2026-12-17
 
 Rex Rune 0.23.0 adds an animation style setting, an app icon picker, opt-in full-colour tab icons, and Float pane and Return pane buttons in pane headers. On Linux, Ctrl+click now handles local file links and app links with clear choices, and Rune no longer leaves screen reader connections open on KDE Plasma or stays running after its last window loses the GPU.
